@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete C DS Repository</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --header-bg: #1a1a1a;
+            --accent-color: #007bff;
+            --code-bg: #1e1e1e;
+            --text-color: #d4d4d4;
+        }
+
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding-bottom: 100px;
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: var(--header-bg);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .nav-btn {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 50px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Code Card */
+        .code-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #e9ecef;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .card-title {
+            font-weight: bold;
+            color: #222;
+            font-size: 16px;
+        }
+
+        .copy-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .copy-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Code Block Styling */
+        pre {
+            background-color: var(--code-bg);
+            color: var(--text-color);
+            padding: 20px;
+            margin: 0;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#searching" class="nav-btn">Searching</a>
+    <a href="#sorting" class="nav-btn">Sorting</a>
+    <a href="#linkedlist" class="nav-btn">Linked Lists</a>
+    <a href="#stackqueue" class="nav-btn">Stack & Queue</a>
+    <a href="#matrix" class="nav-btn">Matrix</a>
+    <a href="#conversions" class="nav-btn">Conversions</a>
+</header>
+
+<div class="container">
+
+    <div id="searching" class="section-header">1. Searching Algorithms</div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Linear Search</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+int linearSearch(int arr[], int n, int key)
+{
+    int i;
+    for(i = 0; i &lt; n; i++)
+    {
+        if(arr[i] == key)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main()
+{
+    int n;
+    int key;
+    int i;
+    int result;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    result = linearSearch(arr, n, key);
+
+    if(result != -1)
+    {
+        printf("Element found at index %d", result);
+    }
+    else
+    {
+        printf("Element not found");
+    }
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Binary Search</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+int binarySearch(int arr[], int n, int key)
+{
+    int low;
+    int high;
+    int mid;
+    
+    low = 0;
+    high = n - 1;
+
+    while(low &lt;= high)
+    {
+        mid = low + (high - low) / 2;
+
+        if(arr[mid] == key)
+        {
+            return mid;
+        }
+
+        if(arr[mid] &lt; key)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int main()
+{
+    int n;
+    int key;
+    int i;
+    int result;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter sorted elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    result = binarySearch(arr, n, key);
+
+    if(result != -1)
+    {
+        printf("Element found at index %d", result);
+    }
+    else
+    {
+        printf("Element not found");
+    }
+
+    return 0;
+}</pre>
+    </div>
+
+    <div id="sorting" class="section-header">2. Sorting Algorithms</div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Bubble Sort</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void bubbleSort(int arr[], int n)
+{
+    int i;
+    int j;
+    int temp;
+
+    for(i = 0; i &lt; n - 1; i++)
+    {
+        for(j = 0; j &lt; n - i - 1; j++)
+        {
+            if(arr[j] &gt; arr[j + 1])
+            {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    bubbleSort(arr, n);
+
+    printf("Sorted array:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Selection Sort</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void selectionSort(int arr[], int n)
+{
+    int i;
+    int j;
+    int min_idx;
+    int temp;
+
+    for(i = 0; i &lt; n - 1; i++)
+    {
+        min_idx = i;
+        for(j = i + 1; j &lt; n; j++)
+        {
+            if(arr[j] &lt; arr[min_idx])
+            {
+                min_idx = j;
+            }
+        }
+        
+        temp = arr[min_idx];
+        arr[min_idx] = arr[i];
+        arr[i] = temp;
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    selectionSort(arr, n);
+
+    printf("Sorted array:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Insertion Sort</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void insertionSort(int arr[], int n)
+{
+    int i;
+    int key;
+    int j;
+
+    for(i = 1; i &lt; n; i++)
+    {
+        key = arr[i];
+        j = i - 1;
+
+        while(j &gt;= 0 && arr[j] &gt; key)
+        {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    insertionSort(arr, n);
+
+    printf("Sorted array:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Quick Sort</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void swap(int* a, int* b)
+{
+    int t;
+    t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int partition(int arr[], int low, int high)
+{
+    int pivot;
+    int i;
+    int j;
+
+    pivot = arr[high];
+    i = (low - 1);
+
+    for(j = low; j &lt;= high - 1; j++)
+    {
+        if(arr[j] &lt; pivot)
+        {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return (i + 1);
+}
+
+void quickSort(int arr[], int low, int high)
+{
+    int pi;
+    if(low &lt; high)
+    {
+        pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    quickSort(arr, 0, n - 1);
+
+    printf("Sorted array:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Merge Sort</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void merge(int arr[], int l, int m, int r)
+{
+    int i;
+    int j;
+    int k;
+    int n1;
+    int n2;
+
+    n1 = m - l + 1;
+    n2 = r - m;
+
+    int L[n1];
+    int R[n2];
+
+    for(i = 0; i &lt; n1; i++)
+    {
+        L[i] = arr[l + i];
+    }
+    for(j = 0; j &lt; n2; j++)
+    {
+        R[j] = arr[m + 1 + j];
+    }
+
+    i = 0;
+    j = 0;
+    k = l;
+
+    while(i &lt; n1 && j &lt; n2)
+    {
+        if(L[i] &lt;= R[j])
+        {
+            arr[k] = L[i];
+            i++;
+        }
+        else
+        {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    while(i &lt; n1)
+    {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+
+    while(j &lt; n2)
+    {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+
+void mergeSort(int arr[], int l, int r)
+{
+    int m;
+    if(l &lt; r)
+    {
+        m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+
+    printf("Enter size: ");
+    scanf("%d", &n);
+    int arr[n];
+
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    mergeSort(arr, 0, n - 1);
+
+    printf("Sorted array:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Shell Sort</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void shellSort(int arr[], int n)
+{
+    int gap;
+    int i;
+    int j;
+    int temp;
+
+    for(gap = n / 2; gap &gt; 0; gap /= 2)
+    {
+        for(i = gap; i &lt; n; i++)
+        {
+            temp = arr[i];
+            for(j = i; j &gt;= gap && arr[j - gap] &gt; temp; j -= gap)
+            {
+                arr[j] = arr[j - gap];
+            }
+            arr[j] = temp;
+        }
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+
+    printf("Enter size: ");
+    scanf("%d", &n);
+    int arr[n];
+
+    printf("Enter elements:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    shellSort(arr, n);
+
+    printf("Sorted array:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div id="linkedlist" class="section-header">3. Linked Lists</div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Singly Linked List</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    struct Node* next;
+};
+
+struct Node* head = NULL;
+
+void insert(int val)
+{
+    struct Node* nn;
+    struct Node* temp;
+    
+    nn = (struct Node*)malloc(sizeof(struct Node));
+    nn->data = val;
+    nn->next = NULL;
+
+    if(head == NULL)
+    {
+        head = nn;
+    }
+    else
+    {
+        temp = head;
+        while(temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->next = nn;
+    }
+}
+
+void deleteNode()
+{
+    struct Node* temp;
+    struct Node* prev;
+
+    if(head == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else if(head->next == NULL)
+    {
+        free(head);
+        head = NULL;
+    }
+    else
+    {
+        temp = head;
+        prev = NULL;
+        while(temp->next != NULL)
+        {
+            prev = temp;
+            temp = temp->next;
+        }
+        prev->next = NULL;
+        free(temp);
+    }
+}
+
+void display()
+{
+    struct Node* temp;
+    temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Insert 2.Delete 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            insert(val);
+        }
+        else if(ch == 2)
+        {
+            deleteNode();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Doubly Linked List</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    struct Node* next;
+    struct Node* prev;
+};
+
+struct Node* head = NULL;
+
+void insert(int val)
+{
+    struct Node* nn;
+    struct Node* temp;
+
+    nn = (struct Node*)malloc(sizeof(struct Node));
+    nn->data = val;
+    nn->next = NULL;
+
+    if(head == NULL)
+    {
+        nn->prev = NULL;
+        head = nn;
+    }
+    else
+    {
+        temp = head;
+        while(temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->next = nn;
+        nn->prev = temp;
+    }
+}
+
+void deleteNode()
+{
+    struct Node* temp;
+
+    if(head == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else if(head->next == NULL)
+    {
+        free(head);
+        head = NULL;
+    }
+    else
+    {
+        temp = head;
+        while(temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->prev->next = NULL;
+        free(temp);
+    }
+}
+
+void display()
+{
+    struct Node* temp;
+    temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Insert 2.Delete 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            insert(val);
+        }
+        else if(ch == 2)
+        {
+            deleteNode();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Circular Singly Linked List</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    struct Node* next;
+};
+
+struct Node* last = NULL;
+
+void insert(int val)
+{
+    struct Node* nn;
+    nn = (struct Node*)malloc(sizeof(struct Node));
+    nn->data = val;
+
+    if(last == NULL)
+    {
+        last = nn;
+        last->next = last;
+    }
+    else
+    {
+        nn->next = last->next;
+        last->next = nn;
+        last = nn;
+    }
+}
+
+void deleteNode()
+{
+    struct Node* temp;
+    struct Node* del;
+
+    if(last == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else if(last->next == last)
+    {
+        free(last);
+        last = NULL;
+    }
+    else
+    {
+        temp = last->next;
+        while(temp->next != last)
+        {
+            temp = temp->next;
+        }
+        temp->next = last->next;
+        del = last;
+        last = temp;
+        free(del);
+    }
+}
+
+void display()
+{
+    struct Node* temp;
+
+    if(last == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = last->next;
+    do
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    } while(temp != last->next);
+    printf("HEAD\n");
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Insert 2.Delete 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            insert(val);
+        }
+        else if(ch == 2)
+        {
+            deleteNode();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Circular Doubly Linked List</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    struct Node* next;
+    struct Node* prev;
+};
+
+struct Node* start = NULL;
+
+void insert(int val)
+{
+    struct Node* nn;
+    struct Node* last;
+
+    nn = (struct Node*)malloc(sizeof(struct Node));
+    nn->data = val;
+
+    if(start == NULL)
+    {
+        start = nn;
+        nn->next = nn;
+        nn->prev = nn;
+    }
+    else
+    {
+        last = start->prev;
+        nn->next = start;
+        start->prev = nn;
+        nn->prev = last;
+        last->next = nn;
+        start = nn;
+    }
+}
+
+void deleteNode()
+{
+    struct Node* last;
+
+    if(start == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else if(start->next == start)
+    {
+        free(start);
+        start = NULL;
+    }
+    else
+    {
+        last = start->prev;
+        start = start->next;
+        start->prev = last;
+        last->next = start;
+    }
+}
+
+void display()
+{
+    struct Node* temp;
+
+    if(start == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = start;
+    do
+    {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    } while(temp != start);
+    printf("START\n");
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Insert 2.Delete 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            insert(val);
+        }
+        else if(ch == 2)
+        {
+            deleteNode();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div id="stackqueue" class="section-header">4. Stack and Queue</div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Stack (Array)</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#define MAX 100
+
+int stack[MAX];
+int top = -1;
+
+void push(int val)
+{
+    if(top == MAX - 1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        top++;
+        stack[top] = val;
+    }
+}
+
+void pop()
+{
+    if(top == -1)
+    {
+        printf("Stack Underflow\n");
+    }
+    else
+    {
+        printf("Popped: %d\n", stack[top]);
+        top--;
+    }
+}
+
+void display()
+{
+    int i;
+    if(top == -1)
+    {
+        printf("Stack is empty\n");
+    }
+    else
+    {
+        for(i = top; i >= 0; i--)
+        {
+            printf("%d ", stack[i]);
+        }
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Push 2.Pop 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            push(val);
+        }
+        else if(ch == 2)
+        {
+            pop();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Stack (Linked List)</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    struct Node* next;
+};
+
+struct Node* top = NULL;
+
+void push(int val)
+{
+    struct Node* nn;
+    nn = (struct Node*)malloc(sizeof(struct Node));
+    nn->data = val;
+    nn->next = top;
+    top = nn;
+}
+
+void pop()
+{
+    struct Node* temp;
+
+    if(top == NULL)
+    {
+        printf("Stack Underflow\n");
+    }
+    else
+    {
+        temp = top;
+        printf("Popped: %d\n", top->data);
+        top = top->next;
+        free(temp);
+    }
+}
+
+void display()
+{
+    struct Node* temp;
+    temp = top;
+
+    while(temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Push 2.Pop 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            push(val);
+        }
+        else if(ch == 2)
+        {
+            pop();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Queue (Array)</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#define MAX 100
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+void enqueue(int val)
+{
+    if(rear == MAX - 1)
+    {
+        printf("Queue Overflow\n");
+    }
+    else
+    {
+        if(front == -1)
+        {
+            front = 0;
+        }
+        rear++;
+        queue[rear] = val;
+    }
+}
+
+void dequeue()
+{
+    if(front == -1 || front &gt; rear)
+    {
+        printf("Queue Underflow\n");
+    }
+    else
+    {
+        printf("Deleted: %d\n", queue[front]);
+        front++;
+    }
+}
+
+void display()
+{
+    int i;
+    if(front == -1 || front &gt; rear)
+    {
+        printf("Queue is empty\n");
+    }
+    else
+    {
+        for(i = front; i &lt;= rear; i++)
+        {
+            printf("%d ", queue[i]);
+        }
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Enqueue 2.Dequeue 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            enqueue(val);
+        }
+        else if(ch == 2)
+        {
+            dequeue();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Queue (Linked List)</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    struct Node* next;
+};
+
+struct Node* front = NULL;
+struct Node* rear = NULL;
+
+void enqueue(int val)
+{
+    struct Node* nn;
+    nn = (struct Node*)malloc(sizeof(struct Node));
+    nn->data = val;
+    nn->next = NULL;
+
+    if(rear == NULL)
+    {
+        front = nn;
+        rear = nn;
+    }
+    else
+    {
+        rear->next = nn;
+        rear = nn;
+    }
+}
+
+void dequeue()
+{
+    struct Node* temp;
+
+    if(front == NULL)
+    {
+        printf("Queue Underflow\n");
+    }
+    else
+    {
+        temp = front;
+        printf("Deleted: %d\n", front->data);
+        front = front->next;
+
+        if(front == NULL)
+        {
+            rear = NULL;
+        }
+        free(temp);
+    }
+}
+
+void display()
+{
+    struct Node* temp;
+    temp = front;
+
+    while(temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int ch;
+    int val;
+
+    while(1)
+    {
+        printf("1.Enqueue 2.Dequeue 3.Display 4.Exit: ");
+        scanf("%d", &ch);
+
+        if(ch == 1)
+        {
+            scanf("%d", &val);
+            enqueue(val);
+        }
+        else if(ch == 2)
+        {
+            dequeue();
+        }
+        else if(ch == 3)
+        {
+            display();
+        }
+        else
+        {
+            break;
+        }
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div id="matrix" class="section-header">5. Sparse Matrix</div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Original to Sparse</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void createSparse(int r, int c, int mat[10][10])
+{
+    int sparse[100][3];
+    int k;
+    int i;
+    int j;
+    
+    k = 1;
+    sparse[0][0] = r;
+    sparse[0][1] = c;
+    
+    for(i = 0; i &lt; r; i++)
+    {
+        for(j = 0; j &lt; c; j++)
+        {
+            if(mat[i][j] != 0)
+            {
+                sparse[k][0] = i;
+                sparse[k][1] = j;
+                sparse[k][2] = mat[i][j];
+                k++;
+            }
+        }
+    }
+    
+    sparse[0][2] = k - 1;
+    
+    printf("Sparse Matrix (Row Col Val):\n");
+    for(i = 0; i &lt; k; i++)
+    {
+        printf("%d %d %d\n", sparse[i][0], sparse[i][1], sparse[i][2]);
+    }
+}
+
+int main()
+{
+    int r;
+    int c;
+    int i;
+    int j;
+    int mat[10][10];
+    
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+    
+    printf("Enter matrix elements:\n");
+    for(i = 0; i &lt; r; i++)
+    {
+        for(j = 0; j &lt; c; j++)
+        {
+            scanf("%d", &mat[i][j]);
+        }
+    }
+    
+    createSparse(r, c, mat);
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Sparse to Original</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void convertToOriginal(int n, int sparse[100][3])
+{
+    int r;
+    int c;
+    int mat[10][10];
+    int i;
+    int j;
+
+    r = sparse[0][0];
+    c = sparse[0][1];
+    
+    for(i = 0; i &lt; r; i++)
+    {
+        for(j = 0; j &lt; c; j++)
+        {
+            mat[i][j] = 0;
+        }
+    }
+    
+    for(i = 1; i &lt;= n; i++)
+    {
+        mat[sparse[i][0]][sparse[i][1]] = sparse[i][2];
+    }
+    
+    printf("Original Matrix:\n");
+    for(i = 0; i &lt; r; i++)
+    {
+        for(j = 0; j &lt; c; j++)
+        {
+            printf("%d ", mat[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int n;
+    int i;
+    int sparse[100][3];
+    
+    printf("Enter number of non-zero elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter Rows, Cols for Matrix: ");
+    scanf("%d %d", &sparse[0][0], &sparse[0][1]);
+    sparse[0][2] = n;
+    
+    printf("Enter Row, Col, Value for each element:\n");
+    for(i = 1; i &lt;= n; i++)
+    {
+        scanf("%d %d %d", &sparse[i][0], &sparse[i][1], &sparse[i][2]);
+    }
+    
+    convertToOriginal(n, sparse);
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Sparse Addition</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+
+void addSparse(int s1[100][3], int s2[100][3])
+{
+    int s3[100][3];
+    int i;
+    int j;
+    int k;
+    
+    i = 1;
+    j = 1;
+    k = 1;
+    
+    if(s1[0][0] != s2[0][0] || s1[0][1] != s2[0][1])
+    {
+        printf("Incompatible dimensions\n");
+        return;
+    }
+    
+    s3[0][0] = s1[0][0];
+    s3[0][1] = s1[0][1];
+    
+    while(i &lt;= s1[0][2] && j &lt;= s2[0][2])
+    {
+        if(s1[i][0] &lt; s2[j][0] || (s1[i][0] == s2[j][0] && s1[i][1] &lt; s2[j][1]))
+        {
+            s3[k][0] = s1[i][0];
+            s3[k][1] = s1[i][1];
+            s3[k][2] = s1[i][2];
+            i++;
+            k++;
+        }
+        else if(s2[j][0] &lt; s1[i][0] || (s1[i][0] == s2[j][0] && s2[j][1] &lt; s1[i][1]))
+        {
+            s3[k][0] = s2[j][0];
+            s3[k][1] = s2[j][1];
+            s3[k][2] = s2[j][2];
+            j++;
+            k++;
+        }
+        else
+        {
+            s3[k][0] = s1[i][0];
+            s3[k][1] = s1[i][1];
+            s3[k][2] = s1[i][2] + s2[j][2];
+            i++;
+            j++;
+            k++;
+        }
+    }
+    
+    while(i &lt;= s1[0][2])
+    {
+        s3[k][0] = s1[i][0];
+        s3[k][1] = s1[i][1];
+        s3[k][2] = s1[i][2];
+        i++;
+        k++;
+    }
+    
+    while(j &lt;= s2[0][2])
+    {
+        s3[k][0] = s2[j][0];
+        s3[k][1] = s2[j][1];
+        s3[k][2] = s2[j][2];
+        j++;
+        k++;
+    }
+    
+    s3[0][2] = k - 1;
+    
+    printf("Result:\n");
+    for(i = 0; i &lt; k; i++)
+    {
+        printf("%d %d %d\n", s3[i][0], s3[i][1], s3[i][2]);
+    }
+}
+
+int main()
+{
+    int s1[100][3];
+    int s2[100][3];
+    int n1;
+    int n2;
+    int i;
+    
+    printf("Matrix 1 info (Rows Cols NonZero): ");
+    scanf("%d %d %d", &s1[0][0], &s1[0][1], &n1);
+    s1[0][2] = n1;
+    
+    printf("Enter tuples (Row Col Val):\n");
+    for(i = 1; i &lt;= n1; i++)
+    {
+        scanf("%d %d %d", &s1[i][0], &s1[i][1], &s1[i][2]);
+    }
+    
+    printf("Matrix 2 info (Rows Cols NonZero): ");
+    scanf("%d %d %d", &s2[0][0], &s2[0][1], &n2);
+    s2[0][2] = n2;
+    
+    printf("Enter tuples (Row Col Val):\n");
+    for(i = 1; i &lt;= n2; i++)
+    {
+        scanf("%d %d %d", &s2[i][0], &s2[i][1], &s2[i][2]);
+    }
+    
+    addSparse(s1, s2);
+    return 0;
+}</pre>
+    </div>
+
+    <div id="conversions" class="section-header">6. Conversions</div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Infix to Postfix</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+char stack[100];
+int top = -1;
+
+void push(char x)
+{
+    top++;
+    stack[top] = x;
+}
+
+char pop()
+{
+    if(top == -1)
+    {
+        return -1;
+    }
+    return stack[top--];
+}
+
+int priority(char x)
+{
+    if(x == '(')
+    {
+        return 0;
+    }
+    if(x == '+' || x == '-')
+    {
+        return 1;
+    }
+    if(x == '*' || x == '/')
+    {
+        return 2;
+    }
+    return 0;
+}
+
+int main()
+{
+    char exp[100];
+    char *e;
+    char x;
+
+    printf("Enter expression: ");
+    scanf("%s", exp);
+    e = exp;
+
+    while(*e != '\0')
+    {
+        if(isalnum(*e))
+        {
+            printf("%c", *e);
+        }
+        else if(*e == '(')
+        {
+            push(*e);
+        }
+        else if(*e == ')')
+        {
+            while((x = pop()) != '(')
+            {
+                printf("%c", x);
+            }
+        }
+        else
+        {
+            while(top != -1 && priority(stack[top]) &gt;= priority(*e))
+            {
+                printf("%c", pop());
+            }
+            push(*e);
+        }
+        e++;
+    }
+
+    while(top != -1)
+    {
+        printf("%c", pop());
+    }
+    return 0;
+}</pre>
+    </div>
+
+    <div class="code-card">
+        <div class="card-header">
+            <span class="card-title">Infix to Prefix</span>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Code</button>
+        </div>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+char stack[100];
+int top = -1;
+
+void push(char x)
+{
+    top++;
+    stack[top] = x;
+}
+
+char pop()
+{
+    if(top == -1)
+    {
+        return -1;
+    }
+    return stack[top--];
+}
+
+int pr(char x)
+{
+    if(x == ')')
+    {
+        return 0;
+    }
+    if(x == '+' || x == '-')
+    {
+        return 1;
+    }
+    if(x == '*' || x == '/')
+    {
+        return 2;
+    }
+    return 0;
+}
+
+int main()
+{
+    char exp[100];
+    char res[100];
+    char x;
+    int k;
+    int i;
+    
+    k = 0;
+
+    printf("Enter Infix expression: ");
+    scanf("%s", exp);
+    
+    strrev(exp);
+    
+    for(i = 0; exp[i]; i++)
+    {
+        if(isalnum(exp[i]))
+        {
+            res[k] = exp[i];
+            k++;
+        }
+        else if(exp[i] == ')')
+        {
+            push(exp[i]);
+        }
+        else if(exp[i] == '(')
+        {
+            while((x = pop()) != ')')
+            {
+                res[k] = x;
+                k++;
+            }
+        }
+        else
+        {
+            while(top != -1 && pr(stack[top]) &gt;= pr(exp[i]))
+            {
+                res[k] = pop();
+                k++;
+            }
+            push(exp[i]);
+        }
+    }
+    
+    while(top != -1)
+    {
+        res[k] = pop();
+        k++;
+    }
+    
+    res[k] = '\0';
+    strrev(res);
+    printf("Prefix: %s", res);
+    return 0;
+}</pre>
+    </div>
+
+</div>
+
+<script>
+    function copyToClipboard(btn) {
+        const codeElement = btn.parentElement.nextElementSibling;
+        const codeText = codeElement.innerText;
+        
+        navigator.clipboard.writeText(codeText).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = "Copied!";
+            btn.style.backgroundColor = "#28a745";
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = ""; 
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
